@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
+.service.pid
+ci-results/
