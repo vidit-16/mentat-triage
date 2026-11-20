@@ -15,8 +15,8 @@ support manager edits, and a separate confidence model.
 
 Measured by `reference/grader.py` on 2,000 clean + 300 noisy + 9 hostile rows,
 through the HTTP service, by `scripts/reproduce.sh all` on a clean GitHub Actions Ubuntu VM
-[run `ci-44775973227`]. The laptop gives the same labels and metrics [run `dev-006`]; a few confidences differ in the sixth decimal between CPUs. These are development numbers; the ABCD
-test split is not used here.
+[run `ci-44775973227`]. The laptop gives the same labels and metrics [run `dev-006`]; a few confidences differ in the sixth decimal between CPUs. These are development numbers on public data; a held-out
+test split would be the real measure.
 
 | | Shipped | Bar | Published baseline |
 |---|---|---|---|
@@ -124,8 +124,8 @@ hostile request in the final run: 243 ms.
   the remaining errors.
 - Intent when the opening message has left the 8-turn window: error doubles (16% → 34%).
 - Sibling intents with the same procedure (`return_size` / `return_color`).
-- Code-mixed messages: action 0.70 on 50 rows, the one noise type that went down in the last
-  change; small sample.
+- Code-mixed messages: action 0.70 on 50 rows looked like a drop. Rechecked on 1,995 rows
+  [hinglish-001]: no accuracy loss; a confidence bug it exposed was fixed [hinglish-002].
 - Only trained on ABCD's synthetic retailer. New request types, products or procedure steps
   need retraining or rule edits.
 - Development numbers are on public dev data; a held-out noisy slice would be generated
