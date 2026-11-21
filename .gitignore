@@ -13,3 +13,4 @@ __pycache__/
 ci-results/
 !results/raw/**/*.log
 !results/raw/*.log
+.taste-skill/
