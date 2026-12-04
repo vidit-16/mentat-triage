@@ -11,6 +11,13 @@ should look first.
 No GPU, no API key, no outbound calls. Trained linear classifiers on CPU, a rule table the
 support manager edits, and a separate confidence model.
 
+**Live demo: https://mentat-web.vercel.app**. The same model,
+ported to JavaScript, runs in your browser: type a message and see the answer, try five
+ways of talking it into a refund, change a rule, drag the confidence threshold over all 2,300
+dev conversations, or play the agent against it. The port agrees with the Python service on all
+2,377 published inputs (`reproduce.sh web-check`, run in CI). Source: `web/`; run it locally
+with `python scripts/serve_web.py` (then http://localhost:8765).
+
 ## Results on the published development data
 
 Measured by `reference/grader.py` on 2,000 clean + 300 noisy + 9 hostile rows,
@@ -109,6 +116,7 @@ hostile request in the final run: 243 ms.
 | `models/` | trained weights (no pickle) and `MODEL_CARD.md` |
 | `reference/` | the data, scorer and baseline, with their hashes |
 | `scripts/` | `reproduce.sh`, evaluation, hostile run, load generator, taxonomy, manifest, ablations, LLM experiment |
+| `web/` | the project site: a JavaScript port of the pipeline (`web/engine/`) and the pages |
 | `tests/` | contract, hostile, invariants, policy change, fuzzing |
 | `results/` | final predictions, hostile results, latency, `manifest.json`, `runs.yaml`, and every run in `raw/` |
 | `ANALYSIS.md` | baseline failure taxonomy, what moved what, noisy slice by type, hostile findings |
