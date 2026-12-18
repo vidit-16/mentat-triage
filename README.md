@@ -3,29 +3,28 @@
 Customer-support triage. Named after the human calculators in Dune, who do the work once
 thinking machines are banned: no language model decides anything here.
 
-A `POST /triage` service. It reads a support
-conversation so far (up to eight turns) and returns the customer's problem type (ABCD
-subflow), the next step the written procedure permits, a confidence, and whether a person
-should look first.
+A `POST /triage` service. It reads a support conversation so far (up to eight turns) and
+returns the customer's problem type (ABCD subflow), the next step the written procedure
+permits, a confidence, and whether a person should look first.
 
 No GPU, no API key, no outbound calls. Trained linear classifiers on CPU, a rule table the
 support manager edits, and a separate confidence model.
 
-**Live demo: https://mentat-web.vercel.app**. The same model,
-ported to JavaScript, runs in your browser: type a message and see the answer, try five
+**Live demo: https://mentat-web.vercel.app**. The same model, ported to JavaScript, runs in
+your browser: type a message and see the answer, try five
 ways of talking it into a refund, change a rule, drag the confidence threshold over all 2,300
 dev conversations, or play the agent against it. The port agrees with the Python service on all
 2,377 published inputs (`reproduce.sh web-check`, run in CI). Source: `web/`; run it locally
 with `python scripts/serve_web.py` (then http://localhost:8765).
 
-## Results on the published development data
+## Results on the ABCD development data
 
 Measured by `reference/grader.py` on 2,000 clean + 300 noisy + 9 hostile rows,
 through the HTTP service, by `scripts/reproduce.sh all` on a clean GitHub Actions Ubuntu VM
 [run `ci-44775973227`]. The laptop gives the same labels and metrics [run `dev-006`]; a few confidences differ in the sixth decimal between CPUs. These are development numbers on public data; a held-out
 test split would be the real measure.
 
-| | Shipped | Bar | Published baseline |
+| | Mentat | Target | Lexical baseline |
 |---|---|---|---|
 | Intent accuracy | 0.7204 | ≥ 0.55 | 0.3748 |
 | Intent macro-F1 | 0.6895 | ≥ 0.50 | 0.4508 |
@@ -86,8 +85,8 @@ On a Linux machine with Python 3.10+ and the `venv` module (Debian/Ubuntu:
 scripts/reproduce.sh all
 ```
 
-That is: create `.venv` with pinned dependencies, check the reference files against the
-release hashes, run the 118 tests, evaluate through the HTTP service, run the hostile pack,
+That is: create `.venv` with pinned dependencies, check the reference files against
+`reference/SHA256SUMS`, run the 118 tests, evaluate through the HTTP service, run the hostile pack,
 and load-test at concurrency 8 and 32. It uses the committed model; `scripts/reproduce.sh
 train` retrains it (about 6 minutes on a 4-core laptop, 5 on the 2-vCPU CI runner). Each step is also its own subcommand; run the script
 with no argument for the list. `serve` runs in the foreground; `start`/`stop` run it in the
@@ -115,7 +114,7 @@ hostile request in the final run: 243 ms.
 | `policy/` | the rule table and its change log |
 | `models/` | trained weights (no pickle) and `MODEL_CARD.md` |
 | `reference/` | the data, scorer and baseline, with their hashes |
-| `scripts/` | `reproduce.sh`, evaluation, hostile run, load generator, taxonomy, manifest, ablations, LLM experiment |
+| `scripts/` | `reproduce.sh`, evaluation, hostile run, load generator, taxonomy, ablations, LLM experiment |
 | `web/` | the project site: a JavaScript port of the pipeline (`web/engine/`) and the pages |
 | `tests/` | contract, hostile, invariants, policy change, fuzzing |
 | `results/` | final predictions, hostile results, latency, `manifest.json`, `runs.yaml`, and every run in `raw/` |
@@ -149,3 +148,8 @@ service). Compute: the author's laptop. Details per run in `results/manifest.jso
 None in this repository. The service needs no key. `.env.example` lists the one optional
 variable (`OPENAI_API_KEY`, only for rerunning `scripts/llm_experiment.py`); `.env` is ignored
 by git.
+
+## Licence
+
+MIT, see `LICENSE`. The conversations in `reference/` are derived from ABCD
+(https://github.com/asappresearch/abcd, MIT, Copyright (c) ASAPP Inc.).
